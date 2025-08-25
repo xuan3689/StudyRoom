@@ -6,6 +6,8 @@ const { redisClient } = require('./config/redis.js')
 
 // 导入路由
 const userRoutes = require('./routes/userRoutes.js')
+const orderRoutes = require('./routes/orderRoutes.js')
+const Order = require('./models/Order.js')
 
 const app = express()
 const PORT = process.env.PORT || 3000
@@ -21,6 +23,7 @@ app.use('/uploads', express.static('uploads'))
 
 // 路由
 app.use('/api/user', userRoutes)
+app.use('/api/orders', orderRoutes)
 
 // 健康检查
 app.get('/health', (req, res) => {
@@ -54,6 +57,10 @@ const startServer = async () => {
     // 测试数据库连接
     await testConnection()
     
+    if (process.env.NODE_ENV !== 'production') {
+      await Order.sync()
+    }
+
     // 启动服务器
     app.listen(PORT, () => {
       console.log(`服务器运行在 http://localhost:${PORT}`)

@@ -95,7 +95,7 @@ const banners = ref([
 const fixedRoom = ref({
   id: 1,
   name: '静心自习室',
-  address: '北京市朝阳区建国路88号',
+  address: '哈尔滨市南岗区学府路88号',
   images: ['/static/images/room1.jpg'],
   pricePerHour: 15,
   status: 1
